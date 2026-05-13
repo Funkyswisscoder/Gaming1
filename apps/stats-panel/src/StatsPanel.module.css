@@ -1,4 +1,66 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+}
+
+.header,
+.row {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, 1fr) minmax(8rem, 1.4fr) minmax(3.5rem, 1fr);
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.header {
+  padding-bottom: var(--spacing-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.header span:first-child,
+.value:first-child {
+  text-align: left;
+}
+
+.header span:nth-child(2),
+.label {
+  text-align: center;
+}
+
+.header span:last-child,
+.value:last-child {
+  text-align: right;
+}
+
+.row {
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.value {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
 .label {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 640px) {
+  .header,
+  .row {
+    grid-template-columns: minmax(2.75rem, 1fr) minmax(6.5rem, 1.35fr) minmax(2.75rem, 1fr);
+    gap: var(--spacing-sm);
+  }
 }
