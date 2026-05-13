@@ -89,3 +89,21 @@ export function ensureLiveFeed(matchId: string, wsUrl: string) {
   feed.connect();
   feedConnections.set(matchId, feed);
 }
+
+export function stopLiveFeeds() {
+  feedConnections.forEach(feed => feed.disconnect());
+  feedConnections.clear();
+}
+
+export function resetMatchStates(matchIds: string[]) {
+  matchIds.forEach(matchId => {
+    matchStates.set(matchId, createInitialState(matchId));
+  });
+  emitStoreChange();
+}
+
+export function restartLiveFeeds(matchIds: string[], wsUrl: string) {
+  stopLiveFeeds();
+  resetMatchStates(matchIds);
+  matchIds.forEach(matchId => ensureLiveFeed(matchId, wsUrl));
+}

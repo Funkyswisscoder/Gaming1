@@ -11,6 +11,8 @@ const StatsPanel = lazy(() => import('statsPanel/StatsPanel'));
 export interface DashboardProps {
   matchId?: string;
   matchIds?: string[];
+  paused?: boolean;
+  restartToken?: number;
 }
 
 /**
@@ -20,9 +22,11 @@ export interface DashboardProps {
 export function Dashboard({
   matchId = defaultMatchId,
   matchIds = defaultMatchIds,
+  paused = false,
+  restartToken = 0,
 }: DashboardProps) {
   const wsUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:8080';
-  const state = useMatchState(matchId, wsUrl, matchIds);
+  const state = useMatchState(matchId, wsUrl, matchIds, paused, restartToken);
 
   return (
     <div className={styles.root}>

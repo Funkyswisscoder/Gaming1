@@ -5,6 +5,8 @@ declare module 'scoreboard/Dashboard' {
   export interface DashboardProps {
     matchId?: string;
     matchIds?: string[];
+    paused?: boolean;
+    restartToken?: number;
   }
   export const Dashboard: ComponentType<DashboardProps>;
   export default Dashboard;

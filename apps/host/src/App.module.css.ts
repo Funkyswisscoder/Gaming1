@@ -19,7 +19,22 @@ export const header = style({
 
 export const headerTitle = style({
   color: vars.color.text.inverse,
+  margin: 0,
+});
+
+export const headerTop = style({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: vars.spacing.lg,
   marginBottom: vars.spacing.lg,
+});
+
+export const headerBottom = style({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: vars.spacing.lg,
 });
 
 export const matchTabs = style({
@@ -76,6 +91,31 @@ export const liveDot = style({
   borderRadius: '999px',
   background: vars.color.semantic.success,
   boxShadow: `0 0 0 2px color-mix(in srgb, ${vars.color.semantic.success} 24%, transparent)`,
+});
+
+export const feedControlButton = style({
+  flex: '0 0 auto',
+  minWidth: '5rem',
+  minHeight: '2.5rem',
+  padding: `${vars.spacing.sm} ${vars.spacing.lg}`,
+  border: `1px solid ${vars.color.text.inverse}`,
+  borderRadius: vars.borderRadius.md,
+  background: vars.color.background.surface,
+  color: vars.color.text.primary,
+  font: 'inherit',
+  fontSize: vars.fontSize.sm,
+  fontWeight: vars.fontWeight.bold,
+  cursor: 'pointer',
+  transition: 'background 120ms ease, color 120ms ease',
+  selectors: {
+    '&:hover': {
+      background: vars.color.background.light,
+    },
+    '&:focus-visible': {
+      outline: `2px solid ${vars.color.text.inverse}`,
+      outlineOffset: '2px',
+    },
+  },
 });
 
 export const main = style({
