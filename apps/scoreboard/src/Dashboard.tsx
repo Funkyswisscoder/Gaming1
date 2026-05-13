@@ -30,13 +30,15 @@ export function Dashboard({
 
   return (
     <div className={styles.root}>
-      <MatchOverview state={state} />
-      <LiveEventFeed events={state.events} />
-      <div className={styles.grid}>
+      <div className={styles.leftColumn}>
+        <MatchOverview state={state} />
+        <LiveEventFeed events={state.events} />
+      </div>
+      <aside className={styles.rightColumn} aria-label="Statistics panel">
         <Suspense fallback={<LoadingMessage>Loading stats…</LoadingMessage>}>
           <StatsPanel stats={state.stats} />
         </Suspense>
-      </div>
+      </aside>
     </div>
   );
 }
