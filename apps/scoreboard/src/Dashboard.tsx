@@ -14,7 +14,7 @@ const initialState: MatchState = {
   scoreHome: 0,
   scoreAway: 0,
   minute: 0,
-  status: 'scheduled',
+  status: 'upcoming',
   events: [],
   stats: {
     possessionHome: 50,
@@ -29,14 +29,14 @@ const initialState: MatchState = {
 };
 
 export interface DashboardProps {
-  matchId: string;
+  matchId?: string;
 }
 
 /**
  * Scoreboard dashboard: overview, events feed, and stats.
  * Consumed by the host via Module Federation
  */
-export function Dashboard({ matchId }: DashboardProps) {
+export function Dashboard({ matchId = 'match-1' }: DashboardProps) {
   const [state, setState] = useState<MatchState>(initialState);
   const wsUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:8080';
 
