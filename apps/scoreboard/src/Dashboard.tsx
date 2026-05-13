@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, useEffect } from 'react';
 import { LoadingMessage } from 'ui-components';
+import { LiveEventFeed } from './components/LiveEventFeed';
 import { MatchOverview } from './components/MatchOverview';
 import { createWebSocketFeed, type LiveFeedMessage } from './liveFeed';
 import type { MatchState } from './types';
@@ -60,6 +61,7 @@ export function Dashboard({ matchId = 'match-1' }: DashboardProps) {
   return (
     <div className={styles.root}>
       <MatchOverview state={state} />
+      <LiveEventFeed events={state.events} />
       <div className={styles.grid}>
         <Suspense fallback={<LoadingMessage>Loading stats…</LoadingMessage>}>
           <StatsPanel stats={state.stats} />
